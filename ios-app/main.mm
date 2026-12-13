@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <cstdlib>
@@ -10,6 +11,7 @@
 #include "crysis2_init.h"
 #include "game_overlay.h"
 #include "game_settings.h"
+#include "../renderer_options.h"
 
 #include <SDL3/SDL_hints.h>
 #include <SDL3/SDL_main.h>
@@ -18,7 +20,9 @@ namespace {
 
 class Crysis2App final : public rex::app::TitleApp {
  public:
-  Crysis2App() : TitleApp("crysis2", kPPCImageConfig) {}
+  Crysis2App() : TitleApp("crysis2", kPPCImageConfig) {
+    crysis2::ConfigureShaders(background_shaders::Enabled(crysis2::kBackgroundByDefault));
+  }
 };
 
 // The direct Metal driver when the app bundles it, otherwise Vulkan on MoltenVK. Setting
